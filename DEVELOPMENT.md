@@ -96,7 +96,7 @@ tag:
 ```yaml
 jobs:
   spelling:
-    uses: geo-gaussian/panini/.github/workflows/check-spelling.yaml@v0.2.0
+    uses: geo-gaussian/panini/.github/workflows/check-spelling.yaml@v0.3.0
 ```
 
 Panini supplies the British English baseline, shared vocabulary, common
