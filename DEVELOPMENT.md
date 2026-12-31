@@ -70,8 +70,9 @@ by tests.
 For substantial features, create a specification with `/speckit-specify`,
 review it, and proceed through `/speckit-plan`, `/speckit-tasks`, and
 `/speckit-implement`. The bundled workflow also has review gates for the
-specification and plan. Use `/speckit-constitution` to replace the example
-constitution with principles for the project using this template.
+specification and plan. The constitution already records the shared
+geo-gaussian core with Joyce-specific obligations; amend it only through
+`/speckit-constitution` with maintainer review.
 
 The `.specify` directory contains the Spec Kit integration, templates, scripts
 and workflow; `.github/skills` contains the corresponding skills. The managed
