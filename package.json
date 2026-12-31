@@ -1,7 +1,7 @@
 {
 	"name": "joyce",
 	"version": "0.1.0",
-	"description": "Prose and redaction checking module for geo-gaussian repositories, named after James Joyce.",
+	"description": "Prose and document-style checking module for geo-gaussian repositories, named after James Joyce.",
 	"private": true,
 	"packageManager": "bun@1.5.0",
 	"engines": {

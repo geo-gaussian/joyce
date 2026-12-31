@@ -1,7 +1,10 @@
 # ✍️ Joyce
 
-Joyce is a prose and redaction checking module for geo-gaussian repositories.
-It is named after James Joyce, the Irish writer.
+Joyce is a prose and document-style checking module for geo-gaussian
+repositories. It is named after James Joyce, the Irish writer.
+
+Sensitive-information and security auditing is outside Joyce's scope; a
+separate capability module owns that domain.
 
 ## 🚧 Status
 
