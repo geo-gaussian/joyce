@@ -12,8 +12,8 @@ present proposed functionality or checks that have not run as completed.
 - For substantial feature work, start with `/speckit-specify`, review the
   specification, then use `/speckit-plan`, `/speckit-tasks`, and
   `/speckit-implement` as appropriate.
-- Treat the project constitution as a template until its placeholders are
-  replaced. Use `/speckit-constitution` to establish project principles.
+- Keep the shared constitution core and Joyce-specific obligations intact;
+  amend the constitution through `/speckit-constitution` with maintainer review.
 - Keep Spec Kit-managed skills, scripts, templates, and workflows intact unless
   the task or the Spec Kit workflow calls for changing them. The task template,
   task skill, and implementation skill contain a project-specific testing

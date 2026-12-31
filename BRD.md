@@ -12,4 +12,5 @@ The repository provides root project metadata, Spec Kit assets, shared module
 workflow wiring and development checks to help a team describe, plan and verify
 future work. For a substantive feature, capture
 its requirements and acceptance criteria in a feature specification before
-implementation. Do not treat example constitution text as an approved policy.
+implementation. The constitution records the shared geo-gaussian core and
+Joyce-specific obligations; product scope still requires reviewed requirements.
