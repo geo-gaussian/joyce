@@ -1,4 +1,4 @@
-# ✍️ Joyce
+# 🪶 Joyce
 
 Joyce is a prose and document-style checking module for geo-gaussian
 repositories. It is named after James Joyce, the Irish writer.
