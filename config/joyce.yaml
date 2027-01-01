@@ -27,8 +27,8 @@ rules:
       severity: warn
   prose:
     sentence-length:
-      severity: off
+      severity: error
     paragraph-density:
-      severity: off
+      severity: error
     readability-score:
-      severity: off
+      severity: error

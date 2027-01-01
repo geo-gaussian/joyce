@@ -45,7 +45,7 @@ Initial rule families are deliberately narrow and deterministic. Subjective pros
 - **Mathematics (`mathematics`):** enforce consistent KaTeX-compatible LaTeX delimiters for formulas and distinguish inline mathematics from fenced blocks.
 - **Pseudocode (`pseudocode`):** represent new or abstract algorithms in clearly fenced pseudocode blocks distinct from executable language examples.
 - **Code blocks (`code-blocks`):** require fenced blocks with declared language labels for non-transient examples, keep examples separate from explanatory prose and avoid ambiguous unlabelled blocks.
-- **Prose composition (`prose`):** include deterministic prose-composition metrics such as sentence length (roughly 15–20 words in prose and tighter in procedures), paragraph density and readability scores, plus terminology consistency where a project provides canonical terms. Each metric is evaluated and enabled one rule at a time with its own severity, threshold and exclusions; no combined readability score gates documents. Prose metrics are opt-in (`severity: off`) until pilot evidence justifies defaults.
+- **Prose composition (`prose`):** include deterministic prose-composition metrics such as sentence length (roughly 15–20 words in prose and tighter in procedures), paragraph density and readability scores, plus terminology consistency where a project provides canonical terms. Each metric has its own severity, threshold and exclusions; no combined readability score gates documents. Sentence length, paragraph density and readability score are enforced as errors by default, with thresholds and exclusions configurable per rule.
 
 ## ✍️ Technical writing principles
 
@@ -108,16 +108,16 @@ rules:
       severity: warn
   prose:
     sentence-length:
-      severity: off
+      severity: error
     paragraph-density:
-      severity: off
+      severity: error
     readability-score:
-      severity: off
+      severity: error
 ```
 
 - Heading emoji, heading hierarchy and required table-of-contents errors are enabled by default.
 - Diagram, mathematics, pseudocode and code-block presentation rules are configurable and remain advisory or opt-in until pilots calibrate thresholds.
-- Prose-composition metrics are included with `severity: off` initially; each metric's severity, threshold and exceptions are evaluated individually during pilots.
+- Sentence length, paragraph density and readability score are enforced as errors by default; each metric's threshold and exceptions remain configurable individually.
 - `.editorconfig` remains canonical for layout and formatting settings; Joyce configuration does not duplicate line length, indentation or whitespace settings.
 - Baselines are repository-owned and committed separately from module defaults and rule configuration. Existing findings are recorded up to their current baseline, may not grow, and stale entries must be removed.
 - Repository configuration contains only deviations; consumers MUST NOT copy module defaults or duplicate shared configuration.
@@ -186,7 +186,7 @@ Skills teach composition and judgement, reference `joyce check --root .`, `joyce
 
 - Automatic fix mode; the CLI remains read-only for now.
 - Additional diagram languages beyond Mermaid and D2.
-- Pilot-calibrated default thresholds and severities for individual prose-composition metrics.
+- Pilot-calibrated default thresholds and exclusions for individual prose-composition metrics.
 
 ## 🔗 Related documents
 
