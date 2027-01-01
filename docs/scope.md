@@ -41,11 +41,42 @@ Initial rule families are deliberately narrow and deterministic. Subjective pros
 
 - **Headings (`headings`):** require a relevant emoji in Markdown headings at levels 1–3, enforce valid heading hierarchy without skipped levels, and report deterministic locations for corrections.
 - **Tables of contents (`table-of-contents`):** require a table of contents in large documents above a configured heading threshold and verify that its entries match document headings and anchors. The required rule is an error by default.
-- **Diagrams (`diagrams`):** encourage diagrams for clearer explanation, support Mermaid and D2 diagram fences, require declared diagram fencing and keep diagram source reviewable. Mermaid is the initial preferred format; D2 support MUST be implemented at the first occurrence where Mermaid capabilities are insufficient, and D2 may become preferred if GitHub adds native rendering or SVG generation automation exists. Additional diagram languages beyond Mermaid and D2 remain deferred.
+- **Diagrams (`diagrams`):** encourage diagrams for clearer explanation, support Mermaid and D2 diagram fences, require declared diagram fencing and keep diagram source reviewable. Mermaid is the initial preferred format; D2 support MUST be implemented at the first occurrence where Mermaid capabilities are insufficient, and D2 may become preferred if GitHub adds native rendering or SVG generation automation exists. Diagrams and images must include captions or accessible alt text where the document format supports it. Additional diagram languages beyond Mermaid and D2 remain deferred.
 - **Mathematics (`mathematics`):** enforce consistent KaTeX-compatible LaTeX delimiters for formulas and distinguish inline mathematics from fenced blocks.
 - **Pseudocode (`pseudocode`):** represent new or abstract algorithms in clearly fenced pseudocode blocks distinct from executable language examples.
 - **Code blocks (`code-blocks`):** require fenced blocks with declared language labels for non-transient examples, keep examples separate from explanatory prose and avoid ambiguous unlabelled blocks.
-- **Prose composition (`prose`):** include deterministic prose-composition metrics such as sentence length, paragraph density and readability scores. Each metric is evaluated and enabled one rule at a time with its own severity, threshold and exclusions; no combined readability score gates documents. Prose metrics are opt-in (`severity: off`) until pilot evidence justifies defaults.
+- **Prose composition (`prose`):** include deterministic prose-composition metrics such as sentence length (roughly 15–20 words in prose and tighter in procedures), paragraph density and readability scores, plus terminology consistency where a project provides canonical terms. Each metric is evaluated and enabled one rule at a time with its own severity, threshold and exclusions; no combined readability score gates documents. Prose metrics are opt-in (`severity: off`) until pilot evidence justifies defaults.
+
+## ✍️ Technical writing principles
+
+Joyce's rules and skills apply these principles to project-authored documentation.
+
+### 🎯 Design around the reader and their task
+
+- Define who is reading (developer, operator or non-technical stakeholder) and what they need to accomplish before choosing headings.
+- Put prerequisites before actions and separate conceptual background, step-by-step procedures and reference material so readers can find one answer without reading everything.
+
+### ✍️ Write for clarity, not cleverness
+
+- Use plain English, active voice and direct verbs, including imperatives for instructions, instead of stiff prose or unnecessary jargon.
+- Keep sentences short: roughly 15–20 words in prose and tighter in procedures. Define acronyms and new terms the first time they appear.
+
+### 🧭 Make the layout scannable
+
+- Use a clear heading hierarchy, short paragraphs focused on one idea, bulleted lists or tables for enumerations, and numbered lists where one step equals one action.
+- Support abstract claims with concrete examples, snippets or well-labelled diagrams, including alt text or accessible text for images and diagrams.
+
+### 🔁 Enforce consistency across the doc set
+
+- Use one term per concept and avoid ambiguous synonyms; keep casing, formatting and tone uniform.
+- Anchor documents to a shared style guide, such as the UK Home Office guidance on writing effective documentation or a team-specific manual such as the Strapi 12 Rules of Technical Writing, so edits blend in seamlessly.
+
+### ✅ Verify accuracy and build for maintenance
+
+- Walk through steps as a first-time user, and perform technical and copy reviews after a fresh break rather than relying on memory.
+- Assign ownership, link to canonical sources instead of duplicating volatile details, and update documentation alongside release or system changes so it stays trustworthy.
+
+Deterministic rules cover measurable principles where reliable, including heading hierarchy, table-of-contents consistency, sentence length, paragraph density, readability and diagram or code presentation. Contextual guidance such as reader-and-task framing, active voice, acronym definitions, style-guide consistency and fresh-break maintenance reviews is delivered through Joyce's agent skills and documentation review.
 
 ## 🎛️ Configuration and overrides
 
@@ -140,6 +171,10 @@ Initial skills cover:
 - LaTeX and mathematical formulas;
 - pseudocode for new or abstract algorithms;
 - separate code blocks for non-transient examples;
+- reader-centred structure, prerequisites-first procedures and clear task separation;
+- plain-language clarity, active voice and first-use acronym definitions;
+- scannable layout, concrete examples, accessible diagrams and code presentation;
+- terminology consistency, shared style guides and accuracy or maintenance reviews;
 - prose composition and readability guidance where it supports the deterministic prose metrics.
 
 Skills teach composition and judgement, reference `joyce check --root .`, `joyce.yaml` and `actions/check`, and keep deterministic checks as the enforcement layer.
