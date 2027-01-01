@@ -11,7 +11,7 @@ rules:
       severity: error
       min-headings: 10
   diagrams:
-    language:
+    fence-language:
       severity: warn
       allowed:
         - mermaid
@@ -20,10 +20,13 @@ rules:
     delimiters:
       severity: warn
   pseudocode:
-    language:
+    fence-language:
       severity: warn
+      allowed:
+        - pseudocode
+        - algorithm
   code-blocks:
-    language:
+    fence-language:
       severity: warn
   prose:
     sentence-length:

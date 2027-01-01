@@ -41,10 +41,10 @@ Initial rule families are deliberately narrow and deterministic. Subjective pros
 
 - **Headings (`headings`):** require a relevant emoji in Markdown headings at levels 1–3, enforce valid heading hierarchy without skipped levels, and report deterministic locations for corrections.
 - **Tables of contents (`table-of-contents`):** require a table of contents in large documents above a configured heading threshold and verify that its entries match document headings and anchors. The required rule is an error by default.
-- **Diagrams (`diagrams`):** encourage diagrams for clearer explanation, support Mermaid and D2 diagram fences, require declared diagram fencing and keep diagram source reviewable. Mermaid is the initial preferred format; D2 support MUST be implemented at the first occurrence where Mermaid capabilities are insufficient, and D2 may become preferred if GitHub adds native rendering or SVG generation automation exists. Diagrams and images must include captions or accessible alt text where the document format supports it. Additional diagram languages beyond Mermaid and D2 remain deferred.
+- **Diagrams (`diagrams`):** encourage diagrams for clearer explanation, support Mermaid and D2 diagram fences, require declared diagram fencing and keep diagram source reviewable. `diagrams.fence-language` validates diagram fence tags against the allowed `mermaid` and `d2` languages. Mermaid is the initial preferred format; D2 support MUST be implemented at the first occurrence where Mermaid capabilities are insufficient, and D2 may become preferred if GitHub adds native rendering or SVG generation automation exists. Diagrams and images must include captions or accessible alt text where the document format supports it. Additional diagram languages beyond Mermaid and D2 remain deferred.
 - **Mathematics (`mathematics`):** enforce consistent KaTeX-compatible LaTeX delimiters for formulas and distinguish inline mathematics from fenced blocks.
-- **Pseudocode (`pseudocode`):** represent new or abstract algorithms in clearly fenced pseudocode blocks distinct from executable language examples.
-- **Code blocks (`code-blocks`):** require fenced blocks with declared language labels for non-transient examples, keep examples separate from explanatory prose and avoid ambiguous unlabelled blocks.
+- **Pseudocode (`pseudocode`):** represent new or abstract algorithms in clearly fenced pseudocode blocks distinct from executable language examples. `pseudocode.fence-language` allows the `pseudocode` and `algorithm` fence languages.
+- **Code blocks (`code-blocks`):** require fenced blocks with declared language labels for non-transient examples, keep examples separate from explanatory prose and avoid ambiguous unlabelled blocks. `code-blocks.fence-language` requires non-diagram and non-pseudocode fences to declare a language tag, with an optional allowed-language list.
 - **Prose composition (`prose`):** deterministic prose-composition metrics including sentence length, paragraph density, readability scores and terminology consistency where a project provides canonical terms. Each metric has its own severity, threshold and exclusions; no combined readability score gates documents. Sentence length, paragraph density and readability score are enforced as errors by default with configurable thresholds.
   - **Sentence length:** count Unicode words with deterministic sentence splitting on `.`, `!` and `?`. Default limits are 20 words in prose and 15 words in numbered procedure steps; headings, code blocks, inline code, URLs, tables and front matter are excluded.
   - **Paragraph density:** limit prose paragraphs to five sentences before a structural break; lists, code blocks, tables and headings are excluded.
@@ -95,7 +95,7 @@ rules:
       severity: error
       min-headings: 10
   diagrams:
-    language:
+    fence-language:
       severity: warn
       allowed:
         - mermaid
@@ -104,10 +104,13 @@ rules:
     delimiters:
       severity: warn
   pseudocode:
-    language:
+    fence-language:
       severity: warn
+      allowed:
+        - pseudocode
+        - algorithm
   code-blocks:
-    language:
+    fence-language:
       severity: warn
   prose:
     sentence-length:
