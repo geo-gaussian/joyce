@@ -8,11 +8,14 @@ rules:
       severity: error
   table-of-contents:
     required:
-      severity: off
+      severity: error
       min-headings: 10
   diagrams:
     language:
       severity: warn
+      allowed:
+        - mermaid
+        - d2
   mathematics:
     delimiters:
       severity: warn
@@ -22,3 +25,10 @@ rules:
   code-blocks:
     language:
       severity: warn
+  prose:
+    sentence-length:
+      severity: off
+    paragraph-density:
+      severity: off
+    readability-score:
+      severity: off

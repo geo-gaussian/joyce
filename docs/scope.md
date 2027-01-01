@@ -26,11 +26,11 @@ Joyce is currently in the `seed` profile. Implementation begins after this scope
 
 ### 🚫 Joyce does not own
 
-- **Sensitive-information and security auditing:** secret detection, redaction, credential scanning, private-data detection and security policy belong to the separate security-audit module. Joyce MUST NOT imply that prose or style checks provide that guarantee.
+- **Sensitive-information and security auditing:** secret detection, redaction, credential scanning, private-data detection and security policy belong to the separate security-audit module. Sensitive-information, redaction and security checks are not part of Joyce, and Joyce MUST NOT imply that prose or style checks provide that guarantee.
 - **Spelling, orthography and language correctness:** Panini.
 - **Code quality, architecture and engineering review:** Bjarne, including inline-program, complexity, code-size and dependency-hygiene checks.
 - **Formatting and layout:** native formatters and `.editorconfig` conformance, including line length, indentation, tab width, line endings, final newlines and trailing whitespace; Bjarne owns that enforcement.
-- **Document rendering and PDF generation:** Gutenberg, including themes, stylesheets, fonts and browser rendering.
+- **Document rendering, PDF generation and rendering verification:** Gutenberg, including themes, stylesheets, fonts, browser rendering, rendered output verification and PDF layout checks.
 - **Repository-wide link and badge validation:** remains repository documentation tooling unless later scoped as a reviewed Joyce rule.
 - **Ticket, phase, pull-request and repository-process automation:** `sdd-template` and `.github`.
 - **AI/LLM prose-review services:** out of scope for the initial module; Joyce remains deterministic and requires no API keys or paid review service.
@@ -40,13 +40,12 @@ Joyce is currently in the `seed` profile. Implementation begins after this scope
 Initial rule families are deliberately narrow and deterministic. Subjective prose quality remains primarily skill guidance until evidence supports a low-noise rule.
 
 - **Headings (`headings`):** require a relevant emoji in Markdown headings at levels 1–3, enforce valid heading hierarchy without skipped levels, and report deterministic locations for corrections.
-- **Tables of contents (`table-of-contents`):** optionally require a table of contents in large documents above a configured heading threshold and verify that its entries match document headings and anchors.
-- **Diagrams (`diagrams`):** encourage diagrams for clearer explanation, default to Mermaid fences, allow configured diagram languages and require declared diagram fencing.
+- **Tables of contents (`table-of-contents`):** require a table of contents in large documents above a configured heading threshold and verify that its entries match document headings and anchors. The required rule is an error by default.
+- **Diagrams (`diagrams`):** encourage diagrams for clearer explanation, support Mermaid and D2 diagram fences, require declared diagram fencing and keep diagram source reviewable. Mermaid is the initial preferred format; D2 support MUST be implemented at the first occurrence where Mermaid capabilities are insufficient, and D2 may become preferred if GitHub adds native rendering or SVG generation automation exists. Additional diagram languages beyond Mermaid and D2 remain deferred.
 - **Mathematics (`mathematics`):** enforce consistent KaTeX-compatible LaTeX delimiters for formulas and distinguish inline mathematics from fenced blocks.
 - **Pseudocode (`pseudocode`):** represent new or abstract algorithms in clearly fenced pseudocode blocks distinct from executable language examples.
 - **Code blocks (`code-blocks`):** require fenced blocks with declared language labels for non-transient examples, keep examples separate from explanatory prose and avoid ambiguous unlabelled blocks.
-
-Broader prose-composition rules such as sentence-length or paragraph metrics are deferred until pilot evidence shows they are useful, deterministic and low-noise.
+- **Prose composition (`prose`):** include deterministic prose-composition metrics such as sentence length, paragraph density and readability scores. Each metric is evaluated and enabled one rule at a time with its own severity, threshold and exclusions; no combined readability score gates documents. Prose metrics are opt-in (`severity: off`) until pilot evidence justifies defaults.
 
 ## 🎛️ Configuration and overrides
 
@@ -63,11 +62,14 @@ rules:
       severity: error
   table-of-contents:
     required:
-      severity: off
+      severity: error
       min-headings: 10
   diagrams:
     language:
       severity: warn
+      allowed:
+        - mermaid
+        - d2
   mathematics:
     delimiters:
       severity: warn
@@ -77,10 +79,18 @@ rules:
   code-blocks:
     language:
       severity: warn
+  prose:
+    sentence-length:
+      severity: off
+    paragraph-density:
+      severity: off
+    readability-score:
+      severity: off
 ```
 
-- Headings and hierarchy errors are enabled by default.
-- Table-of-contents, diagram, mathematics, pseudocode and code-block presentation rules are configurable and remain advisory or opt-in until pilots calibrate thresholds.
+- Heading emoji, heading hierarchy and required table-of-contents errors are enabled by default.
+- Diagram, mathematics, pseudocode and code-block presentation rules are configurable and remain advisory or opt-in until pilots calibrate thresholds.
+- Prose-composition metrics are included with `severity: off` initially; each metric's severity, threshold and exceptions are evaluated individually during pilots.
 - `.editorconfig` remains canonical for layout and formatting settings; Joyce configuration does not duplicate line length, indentation or whitespace settings.
 - Baselines are repository-owned and committed separately from module defaults and rule configuration. Existing findings are recorded up to their current baseline, may not grow, and stale entries must be removed.
 - Repository configuration contains only deviations; consumers MUST NOT copy module defaults or duplicate shared configuration.
@@ -115,7 +125,7 @@ Joyce uses a pinned Markdown parser with source positions and a deterministic ru
 
 - Markdown parsing does not render HTML/PDF or execute code.
 - Generated files, dependency directories, fixtures and managed Spec Kit assets are excluded by default.
-- Detected document formats without an enabled parser MUST be reported as skipped or unsupported, not silently presented as passing.
+- Joyce supports Markdown only for now. reStructuredText, AsciiDoc and other document formats are not supported and MUST be reported as skipped or unsupported, not silently presented as passing.
 - Exact parser and Markdown feature support is documented, pinned and tested before release.
 
 ## 🧑‍🏫 Agent skills
@@ -129,7 +139,8 @@ Initial skills cover:
 - diagrams for clearer explanation;
 - LaTeX and mathematical formulas;
 - pseudocode for new or abstract algorithms;
-- separate code blocks for non-transient examples.
+- separate code blocks for non-transient examples;
+- prose composition and readability guidance where it supports the deterministic prose metrics.
 
 Skills teach composition and judgement, reference `joyce check --root .`, `joyce.yaml` and `actions/check`, and keep deterministic checks as the enforcement layer.
 
@@ -142,12 +153,9 @@ Skills teach composition and judgement, reference `joyce check --root .`, `joyce
 
 ## 🌱 Deferred decisions
 
-- Broader deterministic prose-composition metrics such as sentence length, paragraph density and readability scores.
-- Additional document formats beyond Markdown, such as reStructuredText or AsciiDoc.
-- Automatic fix mode.
-- Rendering verification and PDF layout checks, which belong to Gutenberg.
-- Sensitive-information, redaction and security checks, which belong to the future security module.
-- Additional diagram languages beyond Mermaid and configured alternatives.
+- Automatic fix mode; the CLI remains read-only for now.
+- Additional diagram languages beyond Mermaid and D2.
+- Pilot-calibrated default thresholds and severities for individual prose-composition metrics.
 
 ## 🔗 Related documents
 
