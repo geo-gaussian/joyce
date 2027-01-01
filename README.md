@@ -42,6 +42,17 @@ pull requests targeting `main`. CI also runs the shared Panini spelling
 workflow at a pinned release tag. To require checks before merging, configure
 branch protection or a ruleset to require the `lint` status check.
 
+## 🧑‍🏫 Agent Skills
+
+Joyce publishes professor-style prose and document-style skills from
+`skills/<skill-name>/SKILL.md` following the shared
+[module conventions](https://github.com/geo-gaussian/.github/blob/main/MODULES.md#-agent-skills).
+Initial skill authoring is tracked in
+[JOYCE-009](https://github.com/geo-gaussian/joyce/issues/9) and starts after
+[SDD-030](https://github.com/geo-gaussian/sdd-template/issues/30) confirms the
+scope and entry points. Consumer skills install under
+`.agents/skills/joyce-<skill-name>/`.
+
 ## 🪜 Process Profiles
 
 - [PROFILES.md](./PROFILES.md) defines the Seed, Active and Delivery profiles,
