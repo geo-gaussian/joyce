@@ -14,7 +14,7 @@ replace this description with their own components and design decisions.
   workflow. Its constitution records the shared geo-gaussian core with
   Joyce-specific obligations.
 - `.github/skills/` provides Spec Kit skills; `.github/workflows/` contains the
-  Bun-native lint and test workflow plus the pinned Panini spelling job.
+  Bun-native lint and test workflow plus the pinned Panini spelling action step.
 - `.githooks/` and `scripts/install-hooks.mts` provide an opt-in local
   pre-commit check.
 - `scripts/project-config.mts` validates `project.yaml`; `scripts/validate-project.mts`
