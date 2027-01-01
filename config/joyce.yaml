@@ -1,0 +1,42 @@
+version: 1
+
+rules:
+  headings:
+    emoji:
+      severity: error
+    hierarchy:
+      severity: error
+  table-of-contents:
+    required:
+      severity: error
+      min-headings: 10
+  diagrams:
+    fence-language:
+      severity: error
+      allowed:
+        - mermaid
+        - d2
+  mathematics:
+    delimiters:
+      severity: error
+  pseudocode:
+    fence-language:
+      severity: error
+      allowed:
+        - pseudocode
+        - algorithm
+  code-blocks:
+    fence-language:
+      severity: warn
+  prose:
+    sentence-length:
+      severity: error
+      max-words: 20
+      procedure-max-words: 15
+    paragraph-density:
+      severity: error
+      max-sentences: 5
+    readability-score:
+      severity: error
+      metric: flesch-reading-ease
+      min-score: 50

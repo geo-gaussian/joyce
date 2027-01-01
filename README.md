@@ -8,8 +8,9 @@ separate capability module owns that domain.
 
 ## 🚧 Status
 
-This repository is in the `seed` profile. The module scope, configuration model
-and local CLI contract are being defined in
+This repository is in the `seed` profile. The initial module scope, rule
+families, configuration model, CLI/action contract and pilot plan are recorded in
+[`docs/scope.md`](./docs/scope.md) from
 [SDD-030](https://github.com/geo-gaussian/sdd-template/issues/30).
 
 ## 🚀 Getting Started
