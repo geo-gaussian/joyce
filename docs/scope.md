@@ -45,7 +45,10 @@ Initial rule families are deliberately narrow and deterministic. Subjective pros
 - **Mathematics (`mathematics`):** enforce consistent KaTeX-compatible LaTeX delimiters for formulas and distinguish inline mathematics from fenced blocks.
 - **Pseudocode (`pseudocode`):** represent new or abstract algorithms in clearly fenced pseudocode blocks distinct from executable language examples.
 - **Code blocks (`code-blocks`):** require fenced blocks with declared language labels for non-transient examples, keep examples separate from explanatory prose and avoid ambiguous unlabelled blocks.
-- **Prose composition (`prose`):** include deterministic prose-composition metrics such as sentence length (roughly 15–20 words in prose and tighter in procedures), paragraph density and readability scores, plus terminology consistency where a project provides canonical terms. Each metric has its own severity, threshold and exclusions; no combined readability score gates documents. Sentence length, paragraph density and readability score are enforced as errors by default, with thresholds and exclusions configurable per rule.
+- **Prose composition (`prose`):** deterministic prose-composition metrics including sentence length, paragraph density, readability scores and terminology consistency where a project provides canonical terms. Each metric has its own severity, threshold and exclusions; no combined readability score gates documents. Sentence length, paragraph density and readability score are enforced as errors by default with configurable thresholds.
+  - **Sentence length:** count Unicode words with deterministic sentence splitting on `.`, `!` and `?`. Default limits are 20 words in prose and 15 words in numbered procedure steps; headings, code blocks, inline code, URLs, tables and front matter are excluded.
+  - **Paragraph density:** limit prose paragraphs to five sentences before a structural break; lists, code blocks, tables and headings are excluded.
+  - **Readability score:** use a named deterministic formula, initially Flesch Reading Ease with a minimum score of 50. The formula is language-aware; English formulas do not apply directly to other languages, so another language requires an explicit compatible formula configuration before enforcement.
 
 ## ✍️ Technical writing principles
 
@@ -109,15 +112,20 @@ rules:
   prose:
     sentence-length:
       severity: error
+      max-words: 20
+      procedure-max-words: 15
     paragraph-density:
       severity: error
+      max-sentences: 5
     readability-score:
       severity: error
+      metric: flesch-reading-ease
+      min-score: 50
 ```
 
 - Heading emoji, heading hierarchy and required table-of-contents errors are enabled by default.
 - Diagram, mathematics, pseudocode and code-block presentation rules are configurable and remain advisory or opt-in until pilots calibrate thresholds.
-- Sentence length, paragraph density and readability score are enforced as errors by default; each metric's threshold and exceptions remain configurable individually.
+- Sentence length, paragraph density and readability score are enforced as errors by default with the documented thresholds; each threshold and exclusion remains configurable individually. Thresholds are exercised against pilot repositories using baselines rather than hidden in implementation.
 - `.editorconfig` remains canonical for layout and formatting settings; Joyce configuration does not duplicate line length, indentation or whitespace settings.
 - Baselines are repository-owned and committed separately from module defaults and rule configuration. Existing findings are recorded up to their current baseline, may not grow, and stale entries must be removed.
 - Repository configuration contains only deviations; consumers MUST NOT copy module defaults or duplicate shared configuration.

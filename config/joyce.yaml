@@ -28,7 +28,12 @@ rules:
   prose:
     sentence-length:
       severity: error
+      max-words: 20
+      procedure-max-words: 15
     paragraph-density:
       severity: error
+      max-sentences: 5
     readability-score:
       severity: error
+      metric: flesch-reading-ease
+      min-score: 50

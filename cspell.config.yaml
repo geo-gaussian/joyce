@@ -2,10 +2,12 @@ version: '0.2'
 
 words:
   - Bjarne
+  - Flesch
   - JOYCE
   - Joyce
   - SARIF
   - bjarne
+  - flesch
   - sarif
   - scannable
   - bernays
