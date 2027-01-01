@@ -49,34 +49,30 @@ Initial rule families are deliberately narrow and deterministic. Subjective pros
 
 ## ✍️ Technical writing principles
 
-Joyce's rules and skills apply these principles to project-authored documentation.
+Joyce adopts the [Strapi 12 Rules of Technical Writing](https://handbook.strapi.io/user-success-manual/12-rules-of-technical-writing) as its shared technical-writing reference, adapted to British English and geo-gaussian conventions. Organisation and repository conventions take precedence where they differ, including mandatory relevant emojis on project-authored Markdown headings at levels 1–3 and accessible alt text for illustrations.
 
-### 🎯 Design around the reader and their task
+1. **Remember your audience but do not assume anything.** Document the obvious.
+2. **Do not try reinventing the wheel.** What you write must blend in, never step out.
+3. **Adopt a direct and neutral tone.** No jokes, no random emojis, no funny GIFs.
+4. **Stick to simple English.** A reader should not need a dictionary to understand documentation.
+5. **Write concise, straight-to-the-point content** with short sentences separated into sections.
+6. **Never say something is "easy" or "difficult".**
+7. **Make sure directions are displayed in numbered lists.** One step equals one action.
+8. **Replace enumerations with bullet lists and complex lists with tables.**
+9. **Keep away from ambiguous pronouns and abbreviations,** and use acronyms sparingly.
+10. **Take advantage of the power of illustrations.** Screenshots and schemas are sometimes better than long sentences.
+11. **Avoid using pronouns too much.**
+12. **Do not overuse capital letters and bold.** Use proper content formatting instead.
 
-- Define who is reading (developer, operator or non-technical stakeholder) and what they need to accomplish before choosing headings.
-- Put prerequisites before actions and separate conceptual background, step-by-step procedures and reference material so readers can find one answer without reading everything.
+Quick review checklist before documentation review:
 
-### ✍️ Write for clarity, not cleverness
+- Headings are meaningful; sections are short and sentences are concise.
+- Numbered steps are used for procedures; bullet lists are used for unordered items.
+- Terminology is consistent, ambiguity is avoided and acronyms are defined once.
+- Useful visuals are included where they clarify a concept and have accessible text.
+- Commands, file paths and code identifiers are wrapped in backticks.
 
-- Use plain English, active voice and direct verbs, including imperatives for instructions, instead of stiff prose or unnecessary jargon.
-- Keep sentences short: roughly 15–20 words in prose and tighter in procedures. Define acronyms and new terms the first time they appear.
-
-### 🧭 Make the layout scannable
-
-- Use a clear heading hierarchy, short paragraphs focused on one idea, bulleted lists or tables for enumerations, and numbered lists where one step equals one action.
-- Support abstract claims with concrete examples, snippets or well-labelled diagrams, including alt text or accessible text for images and diagrams.
-
-### 🔁 Enforce consistency across the doc set
-
-- Use one term per concept and avoid ambiguous synonyms; keep casing, formatting and tone uniform.
-- Anchor documents to a shared style guide, such as the UK Home Office guidance on writing effective documentation or a team-specific manual such as the Strapi 12 Rules of Technical Writing, so edits blend in seamlessly.
-
-### ✅ Verify accuracy and build for maintenance
-
-- Walk through steps as a first-time user, and perform technical and copy reviews after a fresh break rather than relying on memory.
-- Assign ownership, link to canonical sources instead of duplicating volatile details, and update documentation alongside release or system changes so it stays trustworthy.
-
-Deterministic rules cover measurable principles where reliable, including heading hierarchy, table-of-contents consistency, sentence length, paragraph density, readability and diagram or code presentation. Contextual guidance such as reader-and-task framing, active voice, acronym definitions, style-guide consistency and fresh-break maintenance reviews is delivered through Joyce's agent skills and documentation review.
+Deterministic rules cover measurable principles where reliable, including heading hierarchy, table-of-contents consistency, sentence length, paragraph density, readability, terminology consistency and code or diagram presentation. Contextual guidance such as audience awareness, tone, simple English, subjective-difficulty wording, pronoun use, illustrations and formatting restraint is delivered through Joyce's agent skills and documentation review.
 
 ## 🎛️ Configuration and overrides
 
@@ -171,10 +167,10 @@ Initial skills cover:
 - LaTeX and mathematical formulas;
 - pseudocode for new or abstract algorithms;
 - separate code blocks for non-transient examples;
-- reader-centred structure, prerequisites-first procedures and clear task separation;
-- plain-language clarity, active voice and first-use acronym definitions;
-- scannable layout, concrete examples, accessible diagrams and code presentation;
-- terminology consistency, shared style guides and accuracy or maintenance reviews;
+- audience-aware, neutral and concise technical writing from the 12 Rules of Technical Writing;
+- structured procedures with numbered steps and lists or tables for enumerations;
+- simple English, clear terminology, restrained abbreviations, pronouns, capitals and bold formatting;
+- illustrations and screenshots where useful, with accessible text;
 - prose composition and readability guidance where it supports the deterministic prose metrics.
 
 Skills teach composition and judgement, reference `joyce check --root .`, `joyce.yaml` and `actions/check`, and keep deterministic checks as the enforcement layer.
