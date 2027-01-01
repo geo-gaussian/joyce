@@ -1,0 +1,41 @@
+schema-version: 1
+template-revision: f1662f35d550df8399c8207e7e728a54e9d5b005
+files:
+  .editorconfig: f5ba31312f9d5342a2c5b4d8daec37918862c66ce95667b10bb5556b3b56dcc8
+  .githooks/pre-commit: c2491ee3cee2bbfc2f74ad4ed757da55b0f5cd1e41fb3c686d8bfed3b2dec2b7
+  .github/ISSUE_TEMPLATE/bug_report.md: a04975542a767d79ff39392bbd82049c51f8a72374075b256d3b536bfebe0430
+  .github/ISSUE_TEMPLATE/documentation_issue.md: 2d4664524973e7404dcca0f4110fa8e2ea929da93f758bbf25bdaca3b50eff5a
+  .github/ISSUE_TEMPLATE/feature_request.md: 06c953291a7ca1375e2a574646a65236ffa2c42d74bca523a52e60eac9fa10c2
+  .github/ISSUE_TEMPLATE/troubleshooting.md: 3ca4b1b4b9756ebbe5d73a69be98e6f08e91c18277fc2c97b5b7d9b6bd4438c6
+  .github/pull_request_template.md: f0ba3a87aba3d76760d5cb32091ad55bf0e9e3b9eb01820addb35bfb77058a19
+  .github/skills/speckit-analyze/SKILL.md: 225b053854c323492d2fecce61e3f858afbedb9e5566deb2239553d9276f765f
+  .github/skills/speckit-checklist/SKILL.md: 1ea8a41c4af1c2b458e6cc1c921421a148599af0b0c74ca74e767a4930c43560
+  .github/skills/speckit-clarify/SKILL.md: 40e37dc65d9a8356d13b2ab56292b3217eebc8808377b000da74c692d4126626
+  .github/skills/speckit-constitution/SKILL.md: 6c914ffd8e41b0262737636f12d8a5bbee4d90d169c7af0ff4e75dc7f55a47ef
+  .github/skills/speckit-converge/SKILL.md: 1662e7a02174d848fe8de035f6f1b73c22dfdf5cab72395ac8e86ed23b5cd84c
+  .github/skills/speckit-implement/SKILL.md: 77e04d0bc63f3c47ca3fb8dc3cd63a533d63db520081dd8e0b370483ade2a1d1
+  .github/skills/speckit-plan/SKILL.md: f301f184e75b72247cad5ad34350005e30f003bdea041627f71e759271953f5c
+  .github/skills/speckit-specify/SKILL.md: ca99f32ee6b2ae9b0ff066e3be7f73ca3c289c290ed8f2b63d7f40bcf9c597d4
+  .github/skills/speckit-tasks/SKILL.md: 86b6609e40a229b95707469bc610b9c9d7d855b484c4c7c2afb18d7bf34fde40
+  .gitignore: f2f096cd0f84a3514aa9d549577965a0f0f63cc4fdaac2d9327617a651243a0e
+  .prettierignore: 13f0c432e9afcfd6beff18ccaf212328926f3e8bedb6725fa299074bda0099ef
+  .specify/.gitignore: 0a61c5378b0bb2e0f85babff99c8b166f2170a2c12378cd17d929aa19296ec88
+  .specify/init-options.json: 5d1ffbbbd033ea3e11db78b945f5eeafdf2595f09e01c86b171a7e6400409299
+  .specify/integration.json: 6f651f7949673aadad873ba9a2c5d13a06d48c7837e455f7d27ad9916307f536
+  .specify/integrations/copilot.manifest.json: 56aaa68160625915e780355529736ca2d7f4f6107fae17e592f7053248dafc97
+  .specify/integrations/speckit.manifest.json: 09c9414e1102640354970234e3cb7026954be99c9794e93c50c9c38a8c2b9923
+  .specify/memory/.constitution-template.json: 8fc4b39294bae0c10d59547ad7d415b6f0e890d656cbf7171dd567f4e9054711
+  .specify/scripts/bash/check-prerequisites.sh: e127735bbc5ac42181e2a3c773a2d639979f865f18e74a1a977cdf53392a0a7d
+  .specify/scripts/bash/common.sh: 821b60c2b6d60cfbb8acda35b5d7fdbfd692375e65164446e2f2de68020ce952
+  .specify/scripts/bash/create-new-feature.sh: 1e422acb000ab106b63ba1f9f9258bbcdc5b5c93f4e9f88588c0e671ad61b872
+  .specify/scripts/bash/markdown_sections.py: 189e980b7c86f54c0886be57e3113cf47fc474467a08dff851144b5cc5e1fe39
+  .specify/scripts/bash/resolve-template.sh: 829e227096abc8bf0889889ec9f792f503ca5d395b7836a8a7eb739ee75214e7
+  .specify/scripts/bash/setup-plan.sh: d378ec66ba20d2da01c71dad8935062c1c27f0bba890be9a6d3dda52ea056a4e
+  .specify/scripts/bash/setup-tasks.sh: 4a33dd1e6c32ddc7d570f4b538572c54069192573eed0ec654d9fb826e31a4fe
+  .specify/templates/checklist-template.md: 856532b3cb66171c662cc16f16b31a5856e4655a8666aad1e545bbfc7f603ca1
+  .specify/templates/constitution-template.md: ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3
+  .specify/templates/plan-template.md: 7e637502d41eccf0ca672496636365691fdca62ef37b27ec07fcb412dbfa90d4
+  .specify/templates/spec-template.md: 3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e
+  .specify/templates/tasks-template.md: ed433519c05ddcb6cf02cccea0a3f31a92464f77eeac1afff03c777271da95a3
+  .specify/workflows/speckit/workflow.yml: dc0409237d62f267b2d496022cbafadb1fcebe2c1335127fead51dbcd5acbd84
+  .specify/workflows/workflow-registry.json: 03b01095b6dbc30553354753336c2811760b76c9882489f6f9a6432176d01bbd
