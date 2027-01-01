@@ -12,7 +12,7 @@ rules:
       min-headings: 10
   diagrams:
     fence-language:
-      severity: warn
+      severity: error
       allowed:
         - mermaid
         - d2
@@ -21,7 +21,7 @@ rules:
       severity: warn
   pseudocode:
     fence-language:
-      severity: warn
+      severity: error
       allowed:
         - pseudocode
         - algorithm
