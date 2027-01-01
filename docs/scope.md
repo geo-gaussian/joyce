@@ -42,7 +42,7 @@ Initial rule families are deliberately narrow and deterministic. Subjective pros
 - **Headings (`headings`):** require a relevant emoji in Markdown headings at levels 1–3, enforce valid heading hierarchy without skipped levels, and report deterministic locations for corrections.
 - **Tables of contents (`table-of-contents`):** require a table of contents in large documents above a configured heading threshold and verify that its entries match document headings and anchors. The required rule is an error by default.
 - **Diagrams (`diagrams`):** encourage diagrams for clearer explanation, support Mermaid and D2 diagram fences, require declared diagram fencing and keep diagram source reviewable. `diagrams.fence-language` validates diagram fence tags against the allowed `mermaid` and `d2` languages; `diagrams.fence-language` is an error by default. Mermaid is the initial preferred format; D2 support MUST be implemented at the first occurrence where Mermaid capabilities are insufficient, and D2 may become preferred if GitHub adds native rendering or SVG generation automation exists. Diagrams and images must include captions or accessible alt text where the document format supports it. Additional diagram languages beyond Mermaid and D2 remain deferred.
-- **Mathematics (`mathematics`):** enforce consistent KaTeX-compatible LaTeX delimiters for formulas and distinguish inline mathematics from fenced blocks.
+- **Mathematics (`mathematics`):** enforce consistent KaTeX-compatible LaTeX delimiters for formulas and distinguish inline mathematics from fenced blocks. The delimiter rule is an error by default.
 - **Pseudocode (`pseudocode`):** represent new or abstract algorithms in clearly fenced pseudocode blocks distinct from executable language examples. `pseudocode.fence-language` allows the `pseudocode` and `algorithm` fence languages and is an error by default.
 - **Code blocks (`code-blocks`):** require fenced blocks with declared language labels for non-transient examples, keep examples separate from explanatory prose and avoid ambiguous unlabelled blocks. `code-blocks.fence-language` requires non-diagram and non-pseudocode fences to declare a language tag, with an optional allowed-language list.
 - **Prose composition (`prose`):** deterministic prose-composition metrics including sentence length, paragraph density, readability scores and terminology consistency where a project provides canonical terms. Each metric has its own severity, threshold and exclusions; no combined readability score gates documents. Sentence length, paragraph density and readability score are enforced as errors by default with configurable thresholds.
@@ -102,7 +102,7 @@ rules:
         - d2
   mathematics:
     delimiters:
-      severity: warn
+      severity: error
   pseudocode:
     fence-language:
       severity: error
@@ -127,7 +127,7 @@ rules:
 ```
 
 - Heading emoji, heading hierarchy and required table-of-contents errors are enabled by default.
-- Diagram fence language and pseudocode fence language are errors by default. Mathematics, code-block presentation and other diagram/mathematics/pseudocode presentation rules are configurable and remain advisory or opt-in until pilots calibrate thresholds.
+- Diagram fence language, mathematics delimiter and pseudocode fence language rules are errors by default. Code-block presentation and remaining diagram, mathematics or pseudocode presentation rules are configurable and remain advisory or opt-in until pilots calibrate thresholds.
 - Sentence length, paragraph density and readability score are enforced as errors by default with the documented thresholds; each threshold and exclusion remains configurable individually. Thresholds are exercised against pilot repositories using baselines rather than hidden in implementation.
 - `.editorconfig` remains canonical for layout and formatting settings; Joyce configuration does not duplicate line length, indentation or whitespace settings.
 - Baselines are repository-owned and committed separately from module defaults and rule configuration. Existing findings are recorded up to their current baseline, may not grow, and stale entries must be removed.

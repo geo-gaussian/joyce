@@ -18,7 +18,7 @@ rules:
         - d2
   mathematics:
     delimiters:
-      severity: warn
+      severity: error
   pseudocode:
     fence-language:
       severity: error
