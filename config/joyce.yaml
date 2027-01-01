@@ -1,0 +1,24 @@
+version: 1
+
+rules:
+  headings:
+    emoji:
+      severity: error
+    hierarchy:
+      severity: error
+  table-of-contents:
+    required:
+      severity: off
+      min-headings: 10
+  diagrams:
+    language:
+      severity: warn
+  mathematics:
+    delimiters:
+      severity: warn
+  pseudocode:
+    language:
+      severity: warn
+  code-blocks:
+    language:
+      severity: warn
